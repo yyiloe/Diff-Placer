@@ -99,7 +99,7 @@ Then, use Vivado to load the placement solution, run routing, and generate the p
 ```tcl
 open_checkpoint /DREAMPlaceFPGA/benchmarks/ispd2016/FPGA01/output.dcp
 create_clock -period 4.100 -name clk1 [get_ports clk1]
-source ./timing_results/FPGA01/place_cells.tcl
+source path/place_cells.tcl
 route_design -directive AggressiveExplore
 report_timing_summary
 ```
