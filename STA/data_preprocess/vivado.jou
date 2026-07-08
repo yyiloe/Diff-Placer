@@ -1,0 +1,35 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sun Jan 11 16:56:54 2026
+# Process ID         : 79992
+# Current directory  : /home/user/doc/gy/Diff-Placer/STA/data_preprocess
+# Command line       : vivado
+# Log file           : /home/user/doc/gy/Diff-Placer/STA/data_preprocess/vivado.log
+# Journal file       : /home/user/doc/gy/Diff-Placer/STA/data_preprocess/vivado.jou
+# Running On         : user-System-Product-Name
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i9-13900K
+# CPU Frequency      : 1356.574 MHz
+# CPU Physical cores : 24
+# CPU Logical cores  : 32
+# Host memory        : 134791 MB
+# Swap memory        : 34359 MB
+# Total Virtual      : 169151 MB
+# Available Virtual  : 130600 MB
+#-----------------------------------------------------------
+start_gui
+open_checkpoint /home/user/doc/gy/placement-benchmarks/ispd2016/FPGA01/output.dcp
+create_clock -period 4.100 -name clk1 [get_ports clk1]
+source /home/user/doc/gy/DREAMPlaceFPGA/benchmarks/ispd2016/FPGA01/place_io_cells.tcl
+place_design
+route_design -directive AggressiveExplore
+report_timing_summary
+source /home/user/doc/gy/Diff-Placer/STA/data_preprocess/extract_dataset.tcl
+source /home/user/doc/gy/Diff-Placer/STA/data_preprocess/extract_dataset.tcl
+close_project
+open_checkpoint /home/user/database/fpga_timing_opt/ori_dcp/Vivado2020_DCP/digitRecognition.dcp
+source /home/user/doc/gy/Diff-Placer/STA/data_preprocess/extract_dataset.tcl
