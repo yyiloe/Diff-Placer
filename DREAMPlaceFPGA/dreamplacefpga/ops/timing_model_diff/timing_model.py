@@ -393,11 +393,12 @@ class TimingModel(nn.Module):
 
         rect_sum = A - B * mask_x - C * mask_y + D * (mask_x * mask_y)
         #rect_sum = torch.zeros_like(rect_sum, dtype=torch.float32)
-        rect_sum = torch.clamp(rect_sum, min=20, max=200)
+        grid_area = ((xh - xl + 1) * (yh - yl + 1)).to(psum.dtype)
+        route_utilization_avg = rect_sum / grid_area
         tnet_feat = torch.cat(
             [
                 tnet_pin_pos,                    # [T, 4]
-                rect_sum.unsqueeze(1),            # [T, 1]
+                route_utilization_avg.unsqueeze(1),            # [T, 1]
                 self.tnet_pin_num.unsqueeze(1)    # [T, 1]
             ],
             dim=1
