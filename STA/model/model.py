@@ -58,9 +58,9 @@ class DeterministicGATLayer(nn.Module):
         x_proj = x_proj.view(N, H, D)
 
         # Keep each node's own state while preserving directed net edges.
-        #loop = torch.arange(N, device=edge_index.device, dtype=edge_index.dtype)
-        #loop_edge_index = loop.unsqueeze(0).repeat(2, 1)
-        #edge_index = torch.cat([edge_index, loop_edge_index], dim=1)
+        loop = torch.arange(N, device=edge_index.device, dtype=edge_index.dtype)
+        loop_edge_index = loop.unsqueeze(0).repeat(2, 1)
+        edge_index = torch.cat([edge_index, loop_edge_index], dim=1)
 
         # compute attention scores
         alpha_l = (x_proj * self.att_l).sum(dim=-1)  # [N, H]
