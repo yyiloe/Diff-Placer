@@ -13,7 +13,18 @@ from torch_scatter import scatter_add
 import numpy as np
 import random
 
+def _normalize_pin_positions_by_driver(x, batch):
+    """Express each net's pin coordinates relative to its own last (driver) pin."""
+    if x.size(0) == 0:
+        return x
 
+    graph_end = torch.ones(batch.size(0), dtype=torch.bool, device=batch.device)
+    graph_end[:-1] = batch[:-1] != batch[1:]
+    driver_indices = graph_end.nonzero(as_tuple=True)[0]
+    driver_xy = x[driver_indices, :2]
+    relative_xy = torch.abs(x[:, :2] - driver_xy[batch])
+    scale = x.new_tensor([100.0, 300.0])
+    return torch.cat((relative_xy / scale, x[:, 2:]), dim=1)
 
 class DeterministicGATLayer(nn.Module):
     def __init__(self, in_feats, out_feats, heads=2, concat=True):
@@ -97,13 +108,7 @@ class GATEncoder(nn.Module):
         self.norm = nn.LayerNorm(hidden_feats)
 
     def forward(self, x, edge_index, batch):
-        x = x.clone()
-
-        ref = x[-1, :2]
-        x[:, :2] = torch.abs(x[:, :2] - ref)
-        x[-1, :2].zero_()
-        x[:, 0] = x[:, 0] / 100.0
-        x[:, 1] = x[:, 1] / 300.0
+        x = _normalize_pin_positions_by_driver(x, batch)
 
         for i, gat in enumerate(self.gat_layers):
             x = gat(x, edge_index)
@@ -144,13 +149,7 @@ class GATEncoder_bak(nn.Module):
         self.norm = nn.LayerNorm(hidden_feats)
 
     def forward(self, x, edge_index, batch):
-        x = x.clone()
-
-        ref = x[-1, :2]
-        x[:, :2] = torch.abs(x[:, :2] - ref)
-        x[-1, :2].zero_()
-        x[:, 0] = x[:, 0] / 100.0
-        x[:, 1] = x[:, 1] / 300.0
+        x = _normalize_pin_positions_by_driver(x, batch)
 
         for i, gat in enumerate(self.gat_layers):
             x = gat(x, edge_index)
